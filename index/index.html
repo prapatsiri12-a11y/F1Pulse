@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 - ศูนย์รวมความรู้ F1</title>
+    <style>
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ff0033 0%, #0018ff 50%, #00f0c8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: speedLines 20s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes speedLines {
+            0% { transform: translateX(-50%) translateY(-50%); }
+            100% { transform: translateX(0%) translateY(0%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(255,255,255,0.8),
+                         0 0 60px rgba(0,240,200,0.6);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            animation: fadeInUp 1.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00f0c8, transparent);
+            margin: 20px auto 0;
+            box-shadow: 0 0 20px #00f0c8;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .team-card {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .team-card:nth-child(1) { animation-delay: 0.1s; }
+        .team-card:nth-child(2) { animation-delay: 0.2s; }
+        .team-card:nth-child(3) { animation-delay: 0.3s; }
+        .team-card:nth-child(4) { animation-delay: 0.4s; }
+        .team-card:nth-child(5) { animation-delay: 0.5s; }
+        .team-card:nth-child(6) { animation-delay: 0.6s; }
+        .team-card:nth-child(7) { animation-delay: 0.7s; }
+        .team-card:nth-child(8) { animation-delay: 0.8s; }
+        .team-card:nth-child(9) { animation-delay: 0.9s; }
+        .team-card:nth-child(10) { animation-delay: 1s; }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .team-card:hover::before {
+            left: 100%;
+        }
+
+        .team-card:hover {
+            transform: scale(1.06) translateY(-10px);
+        }
+
+        .team-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-card p {
+            font-size: 1rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Red Bull */
+        .team-redbull {
+            border-top: 4px solid #0018ff;
+            box-shadow: 0 0 30px rgba(0, 24, 255, 0.3);
+        }
+        .team-redbull:hover {
+            box-shadow: 0 0 50px rgba(255, 0, 51, 0.6), 0 0 80px rgba(0, 24, 255, 0.4);
+        }
+        .team-redbull h3 {
+            background: linear-gradient(90deg, #0018ff, #ff0033);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Ferrari */
+        .team-ferrari {
+            border-top: 4px solid #ff1a1a;
+            box-shadow: 0 0 30px rgba(255, 26, 26, 0.3);
+        }
+        .team-ferrari:hover {
+            box-shadow: 0 0 50px rgba(255, 26, 26, 0.8);
+        }
+        .team-ferrari h3 {
+            color: #ff1a1a;
+            text-shadow: 0 0 20px rgba(255, 26, 26, 0.5);
+        }
+
+        /* Mercedes */
+        .team-mercedes {
+            border-top: 4px solid #00f0c8;
+            box-shadow: 0 0 30px rgba(0, 240, 200, 0.3);
+        }
+        .team-mercedes:hover {
+            box-shadow: 0 0 50px rgba(0, 240, 200, 0.8);
+        }
+        .team-mercedes h3 {
+            color: #00f0c8;
+            text-shadow: 0 0 20px rgba(0, 240, 200, 0.5);
+        }
+
+        /* McLaren */
+        .team-mclaren {
+            border-top: 4px solid #ff8d00;
+            box-shadow: 0 0 30px rgba(255, 141, 0, 0.3);
+        }
+        .team-mclaren:hover {
+            box-shadow: 0 0 50px rgba(255, 141, 0, 0.8);
+        }
+        .team-mclaren h3 {
+            color: #ff8d00;
+            text-shadow: 0 0 20px rgba(255, 141, 0, 0.5);
+        }
+
+        /* Aston Martin */
+        .team-astonmartin {
+            border-top: 4px solid #006b4f;
+            box-shadow: 0 0 30px rgba(0, 107, 79, 0.3);
+        }
+        .team-astonmartin:hover {
+            box-shadow: 0 0 50px rgba(178, 255, 89, 0.6), 0 0 80px rgba(0, 107, 79, 0.4);
+        }
+        .team-astonmartin h3 {
+            background: linear-gradient(90deg, #006b4f, #b2ff59);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Alpine */
+        .team-alpine {
+            border-top: 4px solid #0057ff;
+            box-shadow: 0 0 30px rgba(0, 87, 255, 0.3);
+        }
+        .team-alpine:hover {
+            box-shadow: 0 0 50px rgba(255, 62, 165, 0.6), 0 0 80px rgba(0, 87, 255, 0.4);
+        }
+        .team-alpine h3 {
+            background: linear-gradient(90deg, #0057ff, #ff3ea5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Williams */
+        .team-williams {
+            border-top: 4px solid #0033cc;
+            box-shadow: 0 0 30px rgba(0, 51, 204, 0.3);
+        }
+        .team-williams:hover {
+            box-shadow: 0 0 50px rgba(102, 217, 255, 0.6), 0 0 80px rgba(0, 51, 204, 0.4);
+        }
+        .team-williams h3 {
+            background: linear-gradient(90deg, #0033cc, #66d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Haas */
+        .team-haas {
+            border-top: 4px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, rgba(20,20,20,0.9) 0%, rgba(40,40,40,0.9) 100%);
+        }
+        .team-haas:hover {
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.6);
+        }
+        .team-haas h3 {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* RB */
+        .team-rb {
+            border-top: 4px solid #00ffb4;
+            box-shadow: 0 0 30px rgba(0, 255, 180, 0.3);
+        }
+        .team-rb:hover {
+            box-shadow: 0 0 50px rgba(0, 255, 180, 0.8);
+        }
+        .team-rb h3 {
+            background: linear-gradient(90deg, #1a1a72, #00ffb4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Sauber */
+        .team-sauber {
+            border-top: 4px solid #00ff44;
+            box-shadow: 0 0 30px rgba(0, 255, 68, 0.3);
+            animation: neonPulse 2s ease infinite;
+        }
+        .team-sauber:hover {
+            box-shadow: 0 0 50px rgba(0, 255, 68, 0.8);
+        }
+        .team-sauber h3 {
+            color: #00ff44;
+            text-shadow: 0 0 20px rgba(0, 255, 68, 0.8);
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 68, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(0, 255, 68, 0.6); }
+        }
+
+        /* Driver Grid */
+        .driver-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .driver-card {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .driver-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .driver-card:hover .driver-image {
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.8);
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        .driver-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.5s ease;
+        }
+
+        .driver-card:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .driver-card:hover {
+            transform: scale(1.06) translateY(-10px) rotateY(5deg);
+        }
+
+        .driver-number {
+            font-size: 4rem;
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .driver-info {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .driver-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .driver-team {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .driver-stats {
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Circuit Cards */
+        .circuit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .circuit-card {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .circuit-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            border-color: rgba(0, 240, 200, 0.8);
+            box-shadow: 0 0 50px rgba(0, 240, 200, 0.4);
+        }
+
+        .circuit-flag {
+            font-size: 3rem;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.3;
+        }
+
+        .circuit-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #00f0c8;
+        }
+
+        .circuit-country {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .circuit-info {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .circuit-info span {
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Rules Section */
+        .rules-container {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 100px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .rule-item {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #00f0c8;
+            transition: all 0.3s ease;
+        }
+
+        .rule-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 0 30px rgba(0, 240, 200, 0.3);
+        }
+
+        .rule-item h4 {
+            font-size: 1.3rem;
+            color: #00f0c8;
+            margin-bottom: 0.8rem;
+        }
+
+        .rule-item p {
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(10, 10, 10, 0.9);
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #00f0c8, transparent) 1;
+            box-shadow: 0 -10px 40px rgba(0, 240, 200, 0.2);
+        }
+
+        footer p {
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .team-grid, .driver-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>FORMULA 1</h1>
+            <p>ศูนย์รวมความรู้และข้อมูลฟอร์มูล่าวัน ฤดูกาล 2025</p>
+        </div>
+    </section>
+
+    <!-- Teams Section -->
+    <div class="container">
+        <h2 class="section-title">ทีมแข่งขัน</h2>
+        <div class="team-grid">
+            <div class="team-card team-redbull">
+                <h3>Oracle Red Bull Racing</h3>
+                <p>ทีมแชมป์โลกที่ครองบัลลังก์ด้วยความเร็วสุดขีด พร้อมสีน้ำเงินและแดงอันโดดเด่น</p>
+            </div>
+            <div class="team-card team-ferrari">
+                <h3>Scuderia Ferrari</h3>
+                <p>ตำนานแห่งม้าลำพอง ทีมที่เก่าแก่และมีเกียรติที่สุดใน F1</p>
+            </div>
+            <div class="team-card team-mercedes">
+                <h3>Mercedes-AMG Petronas</h3>
+                <p>อดีตราชันย์แปดสมัย ด้วยสีเขียวเทอร์ควอยซ์สุดหรูหรา</p>
+            </div>
+            <div class="team-card team-mclaren">
+                <h3>McLaren F1 Team</h3>
+                <p>พลังส้มส้ม ทีมที่กลับมาแกร่งพร้อมดีไซน์โฉบเฉี่ยว</p>
+            </div>
+            <div class="team-card team-astonmartin">
+                <h3>Aston Martin Aramco</h3>
+                <p>ความหรูหราสไตล์อังกฤษ ด้วยสีเขียวแห่งความเร็ว</p>
+            </div>
+            <div class="team-card team-alpine">
+                <h3>BWT Alpine F1 Team</h3>
+                <p>สไตล์ฝรั่งเศสสุดชิค ผสมผสานสีน้ำเงินและชมพู</p>
+            </div>
+            <div class="team-card team-williams">
+                <h3>Williams Racing</h3>
+                <p>ตำนานผู้บุกเบิก กลับมาพร้อมความหวังใหม่</p>
+            </div>
+            <div class="team-card team-haas">
+                <h3>MoneyGram Haas F1</h3>
+                <p>ทีมอเมริกันที่มาแรง ด้วยลายแดงขาวคมชัด</p>
+            </div>
+            <div class="team-card team-rb">
+                <h3>Visa Cash App RB</h3>
+                <p>ทีมน้องใหม่สไตล์อนาคต ด้วยโทนสีเขียวมิ้นต์สดใส</p>
+            </div>
+            <div class="team-card team-sauber">
+                <h3>Kick Sauber</h3>
+                <p>พลังสีเขียวนีออนแบบไซเบอร์พังค์ พร้อมก้าวสู่ยุคใหม่</p>
+            </div>
+            </div>
+    
+        </div>
+
+        <!-- Drivers Section -->
+        <h2 class="section-title">นักขับระดับโลก</h2>
+        <div class="driver-grid">
+            <div class="driver-card team-redbull">
+                <div class="driver-number">1</div>
+                <img src="พี่แม็ก.jpg" alt="Max Verstappen" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Max Verstappen</div>
+                    <div class="driver-team">Red Bull Racing</div>
+                    <div class="driver-stats">แชมป์โลก 3 สมัยติดต่อกัน</div>
+                </div>
+            </div>
+            <div class="driver-card team-redbull">
+                <div class="driver-number">11</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Sergio Pérez" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Sergio Pérez</div>
+                    <div class="driver-team">Red Bull Racing</div>
+                    <div class="driver-stats">เซียนป้องกันตำแหน่ง</div>
+                </div>
+            </div>
+            <div class="driver-card team-ferrari">
+                <div class="driver-number">16</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Charles Leclerc" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Charles Leclerc</div>
+                    <div class="driver-team">Ferrari</div>
+                    <div class="driver-stats">ราชาควอลิฟายอิ้ง</div>
+                </div>
+            </div>
+            <div class="driver-card team-ferrari">
+                <div class="driver-number">55</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Carlos Sainz" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Lewis Hamilton</div>
+                    <div class="driver-team">Ferrari</div>
+                    <div class="driver-stats">ตำนาน 7 แชมป์โลก ย้ายมาสวมชุดแดง</div>
+                </div>
+            </div>
+            <div class="driver-card team-mercedes">
+                <div class="driver-number">44</div>
+                <img src="C:\Users\511597\OneDrive\f1-website\img\คิมิ1.gif" alt="Andrea Kimi Antonelli">
+                <div class="driver-info">
+                    <div class="driver-name">Andrea Kimi Antonelli</div>
+                    <div class="driver-team">Mercedes</div>
+                    <div class="driver-stats">ดาวรุ่งอายุน้อยที่สุดของเมอร์เซเดส</div>
+                </div>
+            </div>
+            <div class="driver-card team-mercedes">
+                <div class="driver-number">63</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="George Russell" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">George Russell</div>
+                    <div class="driver-team">Mercedes</div>
+                    <div class="driver-stats">ดาวรุ่งทีมเงิน</div>
+                </div>
+            </div>
+            <div class="driver-card team-mclaren">
+                <div class="driver-number">4</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Lando Norris" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Lando Norris</div>
+                    <div class="driver-team">McLaren</div>
+                    <div class="driver-stats">นักขับที่ได้รับความนิยมสูงสุด</div>
+                </div>
+            </div>
+            <div class="driver-card team-mclaren">
+                <div class="driver-number">81</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Oscar Piastri" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Oscar Piastri</div>
+                    <div class="driver-team">McLaren</div>
+                    <div class="driver-stats">รุกกี้สุดแกร่ง</div>
+                </div>
+            </div>
+            <div class="driver-card team-astonmartin">
+                <div class="driver-number">14</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Fernando Alonso" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Fernando Alonso</div>
+                    <div class="driver-team">Aston Martin</div>
+                    <div class="driver-stats">นักสู้ที่ไม่มีวันแพ้</div>
+                </div>
+            </div>
+            <div class="driver-card team-astonmartin">
+                <div class="driver-number">18</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Lance Stroll" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Lance Stroll</div>
+                    <div class="driver-team">Aston Martin</div>
+                    <div class="driver-stats">มั่นคงในทีมสีเขียว</div>
+                </div>
+            </div>
+            <div class="driver-card team-alpine">
+                <div class="driver-number">10</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Pierre Gasly" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Pierre Gasly</div>
+                    <div class="driver-team">Alpine</div>
+                    <div class="driver-stats">เซียนโอเวอร์เทค</div>
+                </div>
+            </div>
+            <div class="driver-card team-alpine">
+                <div class="driver-number">31</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Esteban Ocon" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Esteban Ocon</div>
+                    <div class="driver-team">Alpine</div>
+                    <div class="driver-stats">นักสู้ตัวจริง</div>
+                </div>
+            </div>
+            <div class="driver-card team-williams">
+                <div class="driver-number">23</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Alexander Albon" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Alexander Albon</div>
+                    <div class="driver-team">Williams</div>
+                    <div class="driver-stats">หัวหน้าทีม Williams</div>
+                </div>
+            </div>
+            <div class="driver-card team-williams">
+                <div class="driver-number">2</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Carlos Sainz" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Carlos Sainz</div>
+                    <div class="driver-team">Williams</div>
+                    <div class="driver-stats">ย้ายมาเป็นหัวหน้าทีมใหม่</div>
+                </div>
+            </div>
+            <div class="driver-card team-haas">
+                <div class="driver-number">27</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Nico Hülkenberg" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Nico Hülkenberg</div>
+                    <div class="driver-team">Haas</div>
+                    <div class="driver-stats">มือเก๋าผู้ทรงประสบการณ์</div>
+                </div>
+            </div>
+            <div class="driver-card team-haas">
+                <div class="driver-number">20</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Esteban Ocon" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Esteban Ocon</div>
+                    <div class="driver-team">Haas</div>
+                    <div class="driver-stats">ย้ายจาก Alpine มาสู่ความท้าทายใหม่</div>
+                </div>
+            </div>
+            <div class="driver-card team-rb">
+                <div class="driver-number">22</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Isack Hadjar" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Isack Hadjar</div>
+                    <div class="driver-team">RB</div>
+                    <div class="driver-stats">รุกกี้จาก Red Bull Academy</div>
+                </div>
+            </div>
+            <div class="driver-card team-rb">
+                <div class="driver-number">3</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Yuki Tsunoda" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Yuki Tsunoda</div>
+                    <div class="driver-team">RB</div>
+                    <div class="driver-stats">ซามูไรจิ๋วแต่แกร่ง - ปีที่ 5 ใน F1</div>
+                </div>
+            </div>
+            <div class="driver-card team-sauber">
+                <div class="driver-number">77</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Nico Hülkenberg" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Nico Hülkenberg</div>
+                    <div class="driver-team">Kick Sauber</div>
+                    <div class="driver-stats">ย้ายจาก Haas มาเตรียมพร้อม Audi 2026</div>
+                </div>
+            </div>
+            <div class="driver-card team-sauber">
+                <div class="driver-number">4</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Gabriel Bortoleto" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Gabriel Bortoleto</div>
+                    <div class="driver-team">Kick Sauber</div>
+                    <div class="driver-stats">รุกกี้บราซิลคนใหม่ แชมป์ F2 2024</div>
+                </div>
+            </div>
+            <div class="driver-card team-alpine">
+                <div class="driver-number">31</div>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Jack Doohan" class="driver-image">
+                <div class="driver-info">
+                    <div class="driver-name">Jack Doohan</div>
+                    <div class="driver-team">Alpine</div>
+                    <div class="driver-stats">รุกกี้ออสเตรเลีย ลูกตำนาน MotoGP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules Section -->
+        <h2 class="section-title">กติกาและระเบียบการแข่งขัน</h2>
+        <div class="rules-container">
+            <div class="rules-grid">
+                <div class="rule-item">
+                    <h4>🏁 ระบบคะแนน</h4>
+                    <p>อันดับ 1-10 ได้คะแนน: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1 ตามลำดับ พร้อมโบนัส 1 คะแนนสำหรับรอบเร็วที่สุด (ต้องจบใน Top 10)</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🏎️ ระบบคุณสมบัติ</h4>
+                    <p>คุณสมบัติแบ่งเป็น 3 เซสชั่น (Q1, Q2, Q3) รถที่ช้าที่สุดจะถูกคัดออกทีละ 5 คันในแต่ละรอบ 10 คันสุดท้ายจะแข่งกัน Pole Position</p>
+                </div>
+                <div class="rule-item">
+                    <h4>⚙️ DRS (Drag Reduction System)</h4>
+                    <p>ระบบลดแรงต้านลมที่เปิดได้เมื่ออยู่ห่างรถหน้าไม่เกิน 1 วินาที ใช้ได้เฉพาะโซน DRS ที่กำหนดไว้ในสนาม</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🛞 กฎยาง</h4>
+                    <p>ยางมี 5 คอมปาวด์: C1-C5 (แข็ง-นุ่ม) ต้องใช้อย่างน้อย 2 คอมปาวด์ต่างกันในการแข่งขัน ยกเว้นสนามเปียก</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🚩 Safety Car & VSC</h4>
+                    <p>Safety Car จะออกเมื่อมีอุบัติเหตุ VSC (Virtual Safety Car) ใช้ในกรณีเล็กน้อย นักขับต้องลดความเร็วตามที่กำหนด</p>
+                </div>
+                <div class="rule-item">
+                    <h4>⚠️ โทษและเพนนัลตี้</h4>
+                    <p>โทษ 5-10 วินาที, Drive-through, Stop-and-go หรือปรับลดตำแหน่ง ขึ้นกับความร้ายแรงของการฝ่าฝืน</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Circuits Section -->
+        <h2 class="section-title">สนามแข่งทั่วโลก</h2>
+        <div class="circuit-grid">
+            <div class="circuit-card">
+                <div class="circuit-flag">🇧🇭</div>
+                <div class="circuit-name">Bahrain International Circuit</div>
+                <div class="circuit-country">บาห์เรน</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.412 กม.</span>
+                    <span>🔄 จำนวนรอบ: 57 รอบ</span>
+                    <span>🌡️ สภาพอากาศ: ร้อนและแห้ง</span>
+                    <span>⭐ จุดเด่น: การแข่งในเวลากลางคืน</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇸🇦</div>
+                <div class="circuit-name">Jeddah Corniche Circuit</div>
+                <div class="circuit-country">ซาอุดีอาระเบีย</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 6.174 กม.</span>
+                    <span>🔄 จำนวนรอบ: 50 รอบ</span>
+                    <span>⚡ จุดเด่น: สนามที่เร็วที่สุดในปัจจุบัน</span>
+                    <span>🏙️ ลักษณะ: Street Circuit ริมทะเล</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇦🇺</div>
+                <div class="circuit-name">Albert Park Circuit</div>
+                <div class="circuit-country">ออสเตรเลีย</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.278 กม.</span>
+                    <span>🔄 จำนวนรอบ: 58 รอบ</span>
+                    <span>🌳 จุดเด่น: สนามท่ามกลางสวนสาธารณะ</span>
+                    <span>📍 สถานที่: เมลเบิร์น</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇮🇹</div>
+                <div class="circuit-name">Autodromo Nazionale di Monza</div>
+                <div class="circuit-country">อิตาลี</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.793 กม.</span>
+                    <span>🔄 จำนวนรอบ: 53 รอบ</span>
+                    <span>⚡ จุดเด่น: Temple of Speed - สนามที่เร็วที่สุดในยุโรป</span>
+                    <span>🏛️ ประวัติ: สนามคลาสสิกตั้งแต่ปี 1922</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇲🇨</div>
+                <div class="circuit-name">Circuit de Monaco</div>
+                <div class="circuit-country">โมนาโก</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 3.337 กม.</span>
+                    <span>🔄 จำนวนรอบ: 78 รอบ</span>
+                    <span>👑 จุดเด่น: สนามที่มีเกียรติและยากที่สุด</span>
+                    <span>🏙️ ลักษณะ: Street Circuit แคบและคดเคี้ยว</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇬🇧</div>
+                <div class="circuit-name">Silverstone Circuit</div>
+                <div class="circuit-country">สหราชอาณาจักร</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.891 กม.</span>
+                    <span>🔄 จำนวนรอบ: 52 รอบ</span>
+                    <span>🏛️ จุดเด่น: บ้านเกิดของ F1 (สนามแข่งแรก 1950)</span>
+                    <span>⚡ โค้งชื่อดัง: Maggotts, Becketts, Copse</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇧🇪</div>
+                <div class="circuit-name">Circuit de Spa-Francorchamps</div>
+                <div class="circuit-country">เบลเยียม</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 7.004 กม.</span>
+                    <span>🔄 จำนวนรอบ: 44 รอบ</span>
+                    <span>⛰️ จุดเด่น: สนามที่ยาวและท้าทายที่สุด</span>
+                    <span>🌧️ อากาศ: ฝนบ่อย โค้ง Eau Rouge ตำนาน</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇯🇵</div>
+                <div class="circuit-name">Suzuka International Racing Course</div>
+                <div class="circuit-country">ญี่ปุ่น</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.807 กม.</span>
+                    <span>🔄 จำนวนรอบ: 53 รอบ</span>
+                    <span>♾️ จุดเด่น: สนาม Figure-8 เพียงแห่งเดียว</span>
+                    <span>🎌 โค้งชื่อดัง: 130R, Spoon Curve</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇺🇸</div>
+                <div class="circuit-name">Circuit of The Americas</div>
+                <div class="circuit-country">สหรัฐอเมริกา</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.513 กม.</span>
+                    <span>🔄 จำนวนรอบ: 56 รอบ</span>
+                    <span>🗽 จุดเด่น: สนามสมัยใหม่ในเท็กซัส</span>
+                    <span>⛰️ โค้ง Turn 1 ขึ้นเขาสุดท้าทาย</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇧🇷</div>
+                <div class="circuit-name">Autódromo José Carlos Pace</div>
+                <div class="circuit-country">บราซิล</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 4.309 กม.</span>
+                    <span>🔄 จำนวนรอบ: 71 รอบ</span>
+                    <span>🌧️ จุดเด่น: อากาศแปรปรวน แซงได้บ่อย</span>
+                    <span>📍 สถานที่: Interlagos, São Paulo</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇦🇪</div>
+                <div class="circuit-name">Yas Marina Circuit</div>
+                <div class="circuit-country">สหรัฐอาหรับเอมิเรตส์</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 5.281 กม.</span>
+                    <span>🔄 จำนวนรอบ: 58 รอบ</span>
+                    <span>🌅 จุดเด่น: แข่งช่วงพลบค่ำ ไฟสวยงาม</span>
+                    <span>🏁 สนามปิดฤดูกาล</span>
+                </div>
+            </div>
+            <div class="circuit-card">
+                <div class="circuit-flag">🇸🇬</div>
+                <div class="circuit-name">Marina Bay Street Circuit</div>
+                <div class="circuit-country">สิงคโปร์</div>
+                <div class="circuit-info">
+                    <span>📏 ระยะทาง: 4.940 กม.</span>
+                    <span>🔄 จำนวนรอบ: 62 รอบ</span>
+                    <span>🌃 จุดเด่น: การแข่งกลางคืนบน Street Circuit</span>
+                    <span>🏙️ วิวเมืองสุดตระการตา</span>
+                </div>
+            </div>
+        </div>
+    </div></div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Formula 1 Knowledge Center | ศูนย์รวมความรู้ฟอร์มูล่าวัน</p>
+    </footer>
+</body>
+</html>
